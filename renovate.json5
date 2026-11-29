@@ -1,15 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:best-practices"
-  ],
-  "ignorePresets": [
-    ":ignoreModulesAndTests"
-  ],
-  "packageRules": [
-    {
-      "matchPackageNames": ["connectbot/*", "kruton/*"],
-      "minimumReleaseAge": null
-    }
-  ],
+  // Scan test and fixture directories even with the inherited recommended preset.
+  "ignorePaths": ["**/node_modules/**", "**/bower_components/**"],
+  "nuget": {
+    "ignorePaths": ["**/node_modules/**", "**/bower_components/**"]
+  },
 }

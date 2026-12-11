@@ -1,0 +1,137 @@
+name: Publish versioned documentation
+
+on:
+  workflow_run:
+    workflows: [Continuous Integration]
+    types: [completed]
+  schedule:
+    - cron: '43 6 * * *'
+  workflow_dispatch:
+    inputs:
+      retry_failed:
+        description: Retry previously failed release documentation builds
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  assemble:
+    if: >-
+      github.repository == 'connectbot/cbzmodem' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.event == 'push' &&
+        (github.event.workflow_run.head_branch == 'main' || startsWith(github.event.workflow_run.head_branch, 'v'))))
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+      actions: read
+      pages: read
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
+      failures: ${{ steps.docs.outputs.failures }}
+    steps:
+      - name: Checkout source from main
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6.2.0
+        with:
+          distribution: zulu
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6.4.1
+        with:
+          validate-wrappers: true
+          dependency-graph: disabled
+
+      - name: Reconcile and save documentation archive
+        id: docs
+        uses: connectbot/actions/docs@main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          retry-failed: ${{ inputs.retry_failed || false }}
+          publish: 'true'
+          require-ci: 'true'
+
+      - name: Preserve build logs
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: documentation-build-logs
+          path: ${{ runner.temp }}/docs-logs
+          if-no-files-found: ignore
+
+      - name: Set up Pages
+        if: steps.docs.outputs.ready == 'true'
+        uses: actions/configure-pages@v6.0.0
+
+      - name: Upload complete site
+        if: steps.docs.outputs.ready == 'true'
+        id: upload
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: ${{ runner.temp }}/docs-site
+
+      - name: Report unavailable site
+        if: steps.docs.outputs.ready != 'true'
+        run: |
+          echo '::error::No documentation site is ready. See the job summary and build logs.'
+          exit 1
+
+  deploy:
+    needs: assemble
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.assemble.outputs.artifact_id }}
+        run: |
+          if [[ ! "$ARTIFACT_ID" =~ ^[0-9]+$ ]]; then
+            echo '::error::Pages upload did not return an artifact ID.'
+            exit 1
+          fi
+          for delay in 1 2 4 8 16 0; do
+            if timeout 5s gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages&per_page=100" \
+                --jq '.artifacts[] | select(.expired == false) | .id' | grep -Fx "$ARTIFACT_ID"; then
+              exit 0
+            fi
+            if [[ "$delay" != 0 ]]; then sleep "$delay"; fi
+          done
+          echo "::error::Pages artifact $ARTIFACT_ID is unavailable in run $GITHUB_RUN_ID."
+          exit 1
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
+
+  report:
+    needs: [assemble, deploy]
+    if: needs.assemble.result == 'success' && needs.assemble.outputs.failures != '0'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report incomplete documentation
+        run: |
+          echo '::error::Some documentation versions are incomplete. See the assembly job summary and build logs.'
+          exit 1

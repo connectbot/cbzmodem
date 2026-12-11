@@ -1,5 +1,7 @@
 import org.gradle.api.publish.maven.tasks.GenerateMavenPom
 import org.gradle.api.publish.tasks.GenerateModuleMetadata
+import org.jetbrains.dokka.gradle.formats.DokkaFormatPlugin
+import org.jetbrains.dokka.gradle.internal.InternalDokkaGradlePluginApi
 
 plugins {
     alias(libs.plugins.kotlin.jvm)
@@ -125,3 +127,32 @@ tasks.register<Sync>("stageMavenPublication") {
         rename { "$stagedArtifactPrefix-cyclonedx.json" }
     }
 }
+
+// BEGIN SITE DOCUMENTATION
+@OptIn(InternalDokkaGradlePluginApi::class)
+abstract class DokkaMarkdownPlugin : DokkaFormatPlugin(formatName = "markdown") {
+    override fun DokkaFormatPlugin.DokkaFormatPluginContext.configure() {
+        project.dependencies {
+            dokkaPlugin(dokka("gfm-plugin"))
+            formatDependencies.dokkaPublicationPluginClasspathApiOnly.dependencies.addLater(
+                dokka("gfm-template-processing-plugin"),
+            )
+        }
+    }
+}
+
+apply<DokkaMarkdownPlugin>()
+
+dokka {
+    moduleVersion.set(providers.gradleProperty("docsVersion").orElse(project.version.toString()))
+    val repositoryUrl = providers.gradleProperty("docsRepositoryUrl").orElse("https://github.com/connectbot/cbzmodem")
+    val sourceRef = providers.gradleProperty("docsSourceCommit").orElse("main")
+    dokkaSourceSets.configureEach {
+        sourceLink {
+            localDirectory.set(file("src/main"))
+            remoteUrl.set(uri("${repositoryUrl.get()}/blob/${sourceRef.get()}/zmodemlib/src/main"))
+            remoteLineSuffix.set("#L")
+        }
+    }
+}
+// END SITE DOCUMENTATION

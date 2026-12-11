@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>ConnectBot Z-Modem Library</title>
+    <link href="images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="scripts/sourceset_dependencies.js" async="async"></script>
+<link href="styles/style.css" rel="Stylesheet">
+<link href="styles/main.css" rel="Stylesheet">
+<link href="styles/prism.css" rel="Stylesheet">
+<link href="styles/logo-styles.css" rel="Stylesheet">
+<link href="ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="ui-kit/ui-kit.min.js" defer="defer"></script>
+<!-- BEGIN DOCS NAVIGATION -->
+<link rel="stylesheet" href="https://zmodemlib.connectbot.org/docs-version.css">
+<script src="https://zmodemlib.connectbot.org/docs-version.js" defer data-docs-root="https://zmodemlib.connectbot.org/" data-docs-version="v0.1.0"></script>
+<!-- END DOCS NAVIGATION -->
+</head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="index.html" tabindex="1">
+                    ConnectBot Z-Modem Library
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version"><label class="docs-version-label">Version <select id="docs-version" aria-label="Documentation version"><option value="v0.1.1">v0.1.1</option><option value="v0.1.0" selected>v0.1.0</option></select></label></div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
+                        data-filter=":zmodemlib/main">jvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":zmodemlib/main"
+                                       data-filter=":zmodemlib/main"/>
+                                <span class="checkbox--icon"></span>
+                                jvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    ConnectBot Z-Modem Library
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" id="content" pageIds="ConnectBot Z-Modem Library::////PointingToDeclaration//372402179">
+  <div class="breadcrumbs"></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Connect</span><wbr></wbr><span><span>Bot</span></span> <span><span>Z-Modem</span></span> <span><span>Library</span></span></h1>
+  </div>
+  <!-- BEGIN DOCS API CHANGES -->
+<section id="api-changes"><h2>New and changed APIs</h2>
+<p>First release; public APIs listed below.</p>
+<h3>Z-Modem</h3>
+<h4><a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-detector/index.html"><code class="language-kotlin">org.connectbot.zmodemlib.Detector</code></a></h4><ul>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-detector/-detector.html"><code class="language-kotlin">constructor()</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-detector/accept.html"><code class="language-kotlin">fun accept(bytes: ByteArray): Detector.Result</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-detector/finish.html"><code class="language-kotlin">fun finish(): ByteArray</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-detector/index.html"><code class="language-kotlin">class Detector</code></a></li>
+</ul>
+<h4><a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-detector/-result/index.html"><code class="language-kotlin">org.connectbot.zmodemlib.Detector.Result</code></a></h4><ul>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-detector/-result/-result.html"><code class="language-kotlin">constructor(terminal: ByteArray, request: Header?, remainder: ByteArray)</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-detector/-result/remainder.html"><code class="language-kotlin">val remainder: ByteArray</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-detector/-result/request.html"><code class="language-kotlin">val request: Header?</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-detector/-result/terminal.html"><code class="language-kotlin">val terminal: ByteArray</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-detector/-result/index.html"><code class="language-kotlin">data class Result(val terminal: ByteArray, val request: Header?, val remainder: ByteArray)</code></a></li>
+</ul>
+<h4><a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-download/index.html"><code class="language-kotlin">org.connectbot.zmodemlib.Download</code></a></h4><ul>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-download/abort.html"><code class="language-kotlin">abstract suspend fun abort()</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-download/complete.html"><code class="language-kotlin">abstract suspend fun complete()</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-download/write.html"><code class="language-kotlin">abstract suspend fun write(bytes: ByteArray)</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-download/index.html"><code class="language-kotlin">interface Download</code></a></li>
+</ul>
+<h4><a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/index.html"><code class="language-kotlin">org.connectbot.zmodemlib.Framing</code></a></h4><ul>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/cancel-sequence.html"><code class="language-kotlin">fun cancelSequence(): ByteArray</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/crc16.html"><code class="language-kotlin">fun crc16(bytes: ByteArray): Int</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/header.html"><code class="language-kotlin">fun header(value: Header): ByteArray</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/packet.html"><code class="language-kotlin">fun packet(bytes: ByteArray, end: Int): ByteArray</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/parse-header.html"><code class="language-kotlin">fun parseHeader(input: ByteArray): Framing.ParsedHeader?</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/parse-packet.html"><code class="language-kotlin">fun parsePacket(input: ByteArray, crc32: Boolean, maxBytes: Int = TransferLimits.MAX_PACKET_BYTES): Framing.Packet?</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-z-a-c-k.html"><code class="language-kotlin">const val ZACK: Int = 3</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-z-c-r-c-e.html"><code class="language-kotlin">const val ZCRCE: Int = 104</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-z-c-r-c-g.html"><code class="language-kotlin">const val ZCRCG: Int = 105</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-z-c-r-c-q.html"><code class="language-kotlin">const val ZCRCQ: Int = 106</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-z-c-r-c-w.html"><code class="language-kotlin">const val ZCRCW: Int = 107</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-z-d-a-t-a.html"><code class="language-kotlin">const val ZDATA: Int = 10</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-z-e-o-f.html"><code class="language-kotlin">const val ZEOF: Int = 11</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-z-f-i-l-e.html"><code class="language-kotlin">const val ZFILE: Int = 4</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-z-f-i-n.html"><code class="language-kotlin">const val ZFIN: Int = 8</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-z-n-a-k.html"><code class="language-kotlin">const val ZNAK: Int = 6</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-z-r-i-n-i-t.html"><code class="language-kotlin">const val ZRINIT: Int = 1</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-z-r-p-o-s.html"><code class="language-kotlin">const val ZRPOS: Int = 9</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-z-r-q-i-n-i-t.html"><code class="language-kotlin">const val ZRQINIT: Int = 0</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-z-s-i-n-i-t.html"><code class="language-kotlin">const val ZSINIT: Int = 2</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-z-s-k-i-p.html"><code class="language-kotlin">const val ZSKIP: Int = 5</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/index.html"><code class="language-kotlin">object Framing</code></a></li>
+</ul>
+<h4><a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-packet/index.html"><code class="language-kotlin">org.connectbot.zmodemlib.Framing.Packet</code></a></h4><ul>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-packet/-packet.html"><code class="language-kotlin">constructor(bytes: ByteArray, end: Int, consumed: Int)</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-packet/bytes.html"><code class="language-kotlin">val bytes: ByteArray</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-packet/consumed.html"><code class="language-kotlin">val consumed: Int</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-packet/end.html"><code class="language-kotlin">val end: Int</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-packet/index.html"><code class="language-kotlin">data class Packet(val bytes: ByteArray, val end: Int, val consumed: Int)</code></a></li>
+</ul>
+<h4><a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-parsed-header/index.html"><code class="language-kotlin">org.connectbot.zmodemlib.Framing.ParsedHeader</code></a></h4><ul>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-parsed-header/-parsed-header.html"><code class="language-kotlin">constructor(header: Header, consumed: Int, crc32: Boolean)</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-parsed-header/consumed.html"><code class="language-kotlin">val consumed: Int</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-parsed-header/crc32.html"><code class="language-kotlin">val crc32: Boolean</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-parsed-header/header.html"><code class="language-kotlin">val header: Header</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-framing/-parsed-header/index.html"><code class="language-kotlin">data class ParsedHeader(val header: Header, val consumed: Int, val crc32: Boolean)</code></a></li>
+</ul>
+<h4><a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-header/index.html"><code class="language-kotlin">org.connectbot.zmodemlib.Header</code></a></h4><ul>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-header/-header.html"><code class="language-kotlin">constructor(type: Int, position: Long = 0)</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-header/position.html"><code class="language-kotlin">val position: Long</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-header/type.html"><code class="language-kotlin">val type: Int</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-header/index.html"><code class="language-kotlin">data class Header(val type: Int, val position: Long = 0)</code></a></li>
+</ul>
+<h4><a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-metadata/index.html"><code class="language-kotlin">org.connectbot.zmodemlib.Metadata</code></a></h4><ul>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-metadata/-metadata.html"><code class="language-kotlin">constructor(name: String, size: Long?)</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-metadata/name.html"><code class="language-kotlin">val name: String</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-metadata/size.html"><code class="language-kotlin">val size: Long?</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-metadata/index.html"><code class="language-kotlin">data class Metadata(val name: String, val size: Long?)</code></a></li>
+</ul>
+<h4><a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-progress/index.html"><code class="language-kotlin">org.connectbot.zmodemlib.Progress</code></a></h4><ul>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-progress/-progress.html"><code class="language-kotlin">constructor(name: String, bytes: Long, total: Long?)</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-progress/bytes.html"><code class="language-kotlin">val bytes: Long</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-progress/name.html"><code class="language-kotlin">val name: String</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-progress/total.html"><code class="language-kotlin">val total: Long?</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-progress/index.html"><code class="language-kotlin">data class Progress(val name: String, val bytes: Long, val total: Long?)</code></a></li>
+</ul>
+<h4><a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-session/index.html"><code class="language-kotlin">org.connectbot.zmodemlib.Session</code></a></h4><ul>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-session/-session.html"><code class="language-kotlin">constructor(output: suspend (ByteArray) -&gt; Unit, receive: suspend (Metadata) -&gt; Download?, progress: (Progress) -&gt; Unit = {}, maxRetries: Int = TransferLimits.DEFAULT_RETRIES, initialWindowBytes: Int = TransferLimits.INITIAL_WINDOW_BYTES, maxWindowBytes: Int = TransferLimits.DEFAULT_MAX_WINDOW_BYTES)</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-session/accept.html"><code class="language-kotlin">suspend fun accept(bytes: ByteArray): ByteArray</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-session/cancel.html"><code class="language-kotlin">suspend fun cancel(reason: String = &quot;Cancelled&quot;, notify: Boolean = true)</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-session/start.html"><code class="language-kotlin">suspend fun start(request: Header, files: List&lt;Upload&gt; = emptyList())</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-session/timeout.html"><code class="language-kotlin">suspend fun timeout()</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-session/done.html"><code class="language-kotlin">val done: Boolean</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-session/failure.html"><code class="language-kotlin">var failure: String?</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-session/index.html"><code class="language-kotlin">class Session(output: suspend (ByteArray) -&gt; Unit, receive: suspend (Metadata) -&gt; Download?, progress: (Progress) -&gt; Unit = {}, maxRetries: Int = TransferLimits.DEFAULT_RETRIES, initialWindowBytes: Int = TransferLimits.INITIAL_WINDOW_BYTES, maxWindowBytes: Int = TransferLimits.DEFAULT_MAX_WINDOW_BYTES)</code></a></li>
+</ul>
+<h4><a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-upload/index.html"><code class="language-kotlin">org.connectbot.zmodemlib.Upload</code></a></h4><ul>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-upload/read.html"><code class="language-kotlin">abstract suspend fun read(offset: Long, length: Int): ByteArray</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-upload/name.html"><code class="language-kotlin">abstract val name: String</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-upload/size.html"><code class="language-kotlin">abstract val size: Long</code></a></li>
+<li>Added: <a href="-connect-bot%20-z--modem%20-library/org.connectbot.zmodemlib/-upload/index.html"><code class="language-kotlin">interface Upload</code></a></li>
+</ul>
+</section>
+<!-- END DOCS API CHANGES -->
+<h2 class="">Packages</h2>
+  <div class="table"><a data-name="-1277839952%2FPackages%2F372402179" anchor-label="org.connectbot.zmodemlib" id="-1277839952%2FPackages%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="-connect-bot -z--modem -library/org.connectbot.zmodemlib/index.html">org.connectbot.zmodemlib</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1277839952%2FPackages%2F372402179"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag jvm-like">jvm</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

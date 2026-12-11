@@ -1,0 +1,16 @@
+//[ConnectBot Z-Modem Library](../../index.md)/[org.connectbot.zmodemlib](index.md)
+
+# Package-level declarations
+
+## Types
+
+| Name | Summary |
+|---|---|
+| [Detector](-detector/index.md) | [jvm]<br>class [Detector](-detector/index.md)<br>Holds only a possible initial header, never arbitrary terminal output. One owner per stream. |
+| [Download](-download/index.md) | [jvm]<br>interface [Download](-download/index.md)<br>Each write is committed before acknowledgment. The consumer owns publication and cleanup. |
+| [Framing](-framing/index.md) | [jvm]<br>object [Framing](-framing/index.md)<br>Bounded incremental wire codec. The caller retains bytes until a complete frame is available. |
+| [Header](-header/index.md) | [jvm]<br>data class [Header](-header/index.md)(val type: [Int](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html), val position: [Long](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html) = 0)<br>Decoded classic Z-Modem header. Position is unsigned and little endian on the wire. |
+| [Metadata](-metadata/index.md) | [jvm]<br>data class [Metadata](-metadata/index.md)(val name: [String](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html), val size: [Long](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html)?) |
+| [Progress](-progress/index.md) | [jvm]<br>data class [Progress](-progress/index.md)(val name: [String](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html), val bytes: [Long](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html), val total: [Long](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html)?) |
+| [Session](-session/index.md) | [jvm]<br>class [Session](-session/index.md)(output: suspend ([ByteArray](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html)) -&gt; [Unit](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html), receive: suspend ([Metadata](-metadata/index.md)) -&gt; [Download](-download/index.md)?, progress: ([Progress](-progress/index.md)) -&gt; [Unit](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html) = {}, maxRetries: [Int](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html) = TransferLimits.DEFAULT_RETRIES, initialWindowBytes: [Int](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html) = TransferLimits.INITIAL_WINDOW_BYTES, maxWindowBytes: [Int](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html) = TransferLimits.DEFAULT_MAX_WINDOW_BYTES)<br>Single-owner incremental session. Invoke [accept](-session/accept.md), [timeout](-session/timeout.md), and [cancel](-session/cancel.md) serially. Callbacks may suspend and must execute off the UI thread. Output must finish its write before returning. The consumer supplies response timers, selection deadlines, and stream ownership. |
+| [Upload](-upload/index.md) | [jvm]<br>interface [Upload](-upload/index.md)<br>Metadata and a seekable source supplied by the consumer. No filesystem policy is imposed. |

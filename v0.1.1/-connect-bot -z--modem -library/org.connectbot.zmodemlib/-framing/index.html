@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>Framing</title>
+    <link href="../../../images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer="defer"></script>
+<!-- BEGIN DOCS NAVIGATION -->
+<link rel="stylesheet" href="https://zmodemlib.connectbot.org/docs-version.css">
+<script src="https://zmodemlib.connectbot.org/docs-version.js" defer data-docs-root="https://zmodemlib.connectbot.org/" data-docs-version="v0.1.1"></script>
+<!-- END DOCS NAVIGATION -->
+</head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="../../../index.html" tabindex="1">
+                    ConnectBot Z-Modem Library
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version"><label class="docs-version-label">Version <select id="docs-version" aria-label="Documentation version"><option value="v0.1.1" selected>v0.1.1</option><option value="v0.1.0">v0.1.0</option></select></label></div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
+                        data-filter=":zmodemlib/main">jvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":zmodemlib/main"
+                                       data-filter=":zmodemlib/main"/>
+                                <span class="checkbox--icon"></span>
+                                jvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    ConnectBot Z-Modem Library
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageIds="ConnectBot Z-Modem Library::org.connectbot.zmodemlib/Framing///PointingToDeclaration//372402179">
+  <div class="breadcrumbs"><a href="../../../index.html">ConnectBot Z-Modem Library</a><span class="delimiter">/</span><a href="../index.html">org.connectbot.zmodemlib</a><span class="delimiter">/</span><span class="current">Framing</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Framing</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">object </span><a href="index.html">Framing</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/connectbot/cbzmodem/blob/d194da164b20c6f6c7eae27a68d7c7668ea101be/zmodemlib/src/main/kotlin/org/connectbot/zmodemlib/Framing.kt#L30">source</a>)</span></span></div><p class="paragraph">Bounded incremental wire codec. The caller retains bytes until a complete frame is available.</p></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="659949732%2FClasslikes%2F372402179" anchor-label="Packet" id="659949732%2FClasslikes%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-packet/index.html"><span><span>Packet</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="659949732%2FClasslikes%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">data </span><span class="token keyword">class </span><a href="-packet/index.html">Packet</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>bytes<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>consumed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1096178770%2FClasslikes%2F372402179" anchor-label="ParsedHeader" id="-1096178770%2FClasslikes%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-parsed-header/index.html"><span>Parsed</span><wbr></wbr><span><span>Header</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1096178770%2FClasslikes%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">data </span><span class="token keyword">class </span><a href="-parsed-header/index.html">ParsedHeader</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>header<span class="token operator">: </span><a href="../-header/index.html">Header</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>consumed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>crc32<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="1375627592%2FProperties%2F372402179" anchor-label="ZACK" id="1375627592%2FProperties%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-z-a-c-k.html"><span><span>ZACK</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1375627592%2FProperties%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-z-a-c-k.html">ZACK</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">3</span></div><div class="brief "><p class="paragraph">Acknowledge a position or initialization.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1703696264%2FProperties%2F372402179" anchor-label="ZCRCE" id="-1703696264%2FProperties%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-z-c-r-c-e.html"><span><span>ZCRCE</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1703696264%2FProperties%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-z-c-r-c-e.html">ZCRCE</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">104</span></div><div class="brief "><p class="paragraph">End this data frame without acknowledgment.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1641656650%2FProperties%2F372402179" anchor-label="ZCRCG" id="-1641656650%2FProperties%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-z-c-r-c-g.html"><span><span>ZCRCG</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1641656650%2FProperties%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-z-c-r-c-g.html">ZCRCG</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">105</span></div><div class="brief "><p class="paragraph">Continue streaming without acknowledgment.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1331458580%2FProperties%2F372402179" anchor-label="ZCRCQ" id="-1331458580%2FProperties%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-z-c-r-c-q.html"><span><span>ZCRCQ</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1331458580%2FProperties%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-z-c-r-c-q.html">ZCRCQ</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">106</span></div><div class="brief "><p class="paragraph">Continue streaming and request acknowledgment.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1145339738%2FProperties%2F372402179" anchor-label="ZCRCW" id="-1145339738%2FProperties%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-z-c-r-c-w.html"><span><span>ZCRCW</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1145339738%2FProperties%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-z-c-r-c-w.html">ZCRCW</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">107</span></div><div class="brief "><p class="paragraph">End this data frame and wait for acknowledgment.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1931550721%2FProperties%2F372402179" anchor-label="ZDATA" id="-1931550721%2FProperties%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-z-d-a-t-a.html"><span><span>ZDATA</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1931550721%2FProperties%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-z-d-a-t-a.html">ZDATA</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">10</span></div><div class="brief "><p class="paragraph">File data follows.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1143951307%2FProperties%2F372402179" anchor-label="ZEOF" id="-1143951307%2FProperties%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-z-e-o-f.html"><span><span>ZEOF</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1143951307%2FProperties%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-z-e-o-f.html">ZEOF</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">11</span></div><div class="brief "><p class="paragraph">End of file at this position.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1562138003%2FProperties%2F372402179" anchor-label="ZFILE" id="-1562138003%2FProperties%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-z-f-i-l-e.html"><span><span>ZFILE</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1562138003%2FProperties%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-z-f-i-l-e.html">ZFILE</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">4</span></div><div class="brief "><p class="paragraph">File metadata follows.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1669721094%2FProperties%2F372402179" anchor-label="ZFIN" id="1669721094%2FProperties%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-z-f-i-n.html"><span><span>ZFIN</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1669721094%2FProperties%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-z-f-i-n.html">ZFIN</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">8</span></div><div class="brief "><p class="paragraph">Finish the session.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="435791769%2FProperties%2F372402179" anchor-label="ZNAK" id="435791769%2FProperties%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-z-n-a-k.html"><span><span>ZNAK</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="435791769%2FProperties%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-z-n-a-k.html">ZNAK</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">6</span></div><div class="brief "><p class="paragraph">Retransmit the previous frame.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1399187857%2FProperties%2F372402179" anchor-label="ZRINIT" id="-1399187857%2FProperties%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-z-r-i-n-i-t.html"><span><span>ZRINIT</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1399187857%2FProperties%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-z-r-i-n-i-t.html">ZRINIT</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">1</span></div><div class="brief "><p class="paragraph">Receiver capabilities and buffer size.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-298888697%2FProperties%2F372402179" anchor-label="ZRPOS" id="-298888697%2FProperties%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-z-r-p-o-s.html"><span><span>ZRPOS</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-298888697%2FProperties%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-z-r-p-o-s.html">ZRPOS</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">9</span></div><div class="brief "><p class="paragraph">Resume or retransmit from this position.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2132942970%2FProperties%2F372402179" anchor-label="ZRQINIT" id="2132942970%2FProperties%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-z-r-q-i-n-i-t.html"><span><span>ZRQINIT</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2132942970%2FProperties%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-z-r-q-i-n-i-t.html">ZRQINIT</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span></div><div class="brief "><p class="paragraph">Request receiver initialization.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1387871730%2FProperties%2F372402179" anchor-label="ZSINIT" id="-1387871730%2FProperties%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-z-s-i-n-i-t.html"><span><span>ZSINIT</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1387871730%2FProperties%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-z-s-i-n-i-t.html">ZSINIT</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">2</span></div><div class="brief "><p class="paragraph">Sender initialization; attention string follows.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="100119498%2FProperties%2F372402179" anchor-label="ZSKIP" id="100119498%2FProperties%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-z-s-k-i-p.html"><span><span>ZSKIP</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="100119498%2FProperties%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-z-s-k-i-p.html">ZSKIP</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">5</span></div><div class="brief "><p class="paragraph">Skip the current file.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="951141308%2FFunctions%2F372402179" anchor-label="cancelSequence" id="951141308%2FFunctions%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="cancel-sequence.html"><span>cancel</span><wbr></wbr><span><span>Sequence</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="951141308%2FFunctions%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="cancel-sequence.html"><span class="token function">cancelSequence</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a></div><div class="brief "><p class="paragraph">Standard abort sequence: eight CAN bytes followed by ten backspaces.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1187474886%2FFunctions%2F372402179" anchor-label="crc16" id="1187474886%2FFunctions%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="crc16.html"><span><span>crc16</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1187474886%2FFunctions%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="crc16.html"><span class="token function">crc16</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">bytes<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1654150069%2FFunctions%2F372402179" anchor-label="header" id="-1654150069%2FFunctions%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="header.html"><span><span>header</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1654150069%2FFunctions%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="header.html"><span class="token function">header</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="../-header/index.html">Header</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="348079154%2FFunctions%2F372402179" anchor-label="packet" id="348079154%2FFunctions%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="packet.html"><span><span>packet</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="348079154%2FFunctions%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="packet.html"><span class="token function">packet</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">bytes<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1558373631%2FFunctions%2F372402179" anchor-label="parseHeader" id="1558373631%2FFunctions%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="parse-header.html"><span>parse</span><wbr></wbr><span><span>Header</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1558373631%2FFunctions%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="parse-header.html"><span class="token function">parseHeader</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-parsed-header/index.html">Framing.ParsedHeader</a><span class="token operator">?</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2020043709%2FFunctions%2F372402179" anchor-label="parsePacket" id="2020043709%2FFunctions%2F372402179" data-filterable-set=":zmodemlib/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":zmodemlib/main" data-filterable-set=":zmodemlib/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="parse-packet.html"><span>parse</span><wbr></wbr><span><span>Packet</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2020043709%2FFunctions%2F372402179"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":zmodemlib/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="parse-packet.html"><span class="token function">parsePacket</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a><span class="token punctuation">, </span></span><span class="parameter ">crc32<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">maxBytes<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span>TransferLimits.MAX_PACKET_BYTES</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-packet/index.html">Framing.Packet</a><span class="token operator">?</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

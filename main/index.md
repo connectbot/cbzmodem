@@ -13,7 +13,7 @@
 
 Changes since v0.1.1.
 
-[Compare source versions](https://github.com/connectbot/cbzmodem/compare/v0.1.1...6d336f68d986f61c9b3b7a3b8859c26e37a50eb4)
+[Compare source versions](https://github.com/connectbot/cbzmodem/compare/v0.1.1...2b72fcda40c6ee7f531b1f7df2779bf927c743a3)
 
 ### Z-Modem
 

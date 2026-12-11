@@ -7,7 +7,7 @@ spotless = "8.11.0"
 black = "26.10.1"
 release = "3.2.0"
 cyclonedx = "3.6.1"
-dokka = "2.3.0"
+dokka = "2.3.1"
 
 [libraries]
 coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }

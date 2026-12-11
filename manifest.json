@@ -1,7 +1,19 @@
 {
   "schema": 1,
   "versions": {
-    "main": {},
+    "main": {
+      "published": {
+        "commit": "6d336f68d986f61c9b3b7a3b8859c26e37a50eb4",
+        "config": "661e60b46860e6b82e3f3c6471efcf0ec1881b74ebcbfa705cb2faa7399e507f",
+        "policy": 1
+      },
+      "attempt": {
+        "commit": "6d336f68d986f61c9b3b7a3b8859c26e37a50eb4",
+        "config": "661e60b46860e6b82e3f3c6471efcf0ec1881b74ebcbfa705cb2faa7399e507f",
+        "policy": 1,
+        "status": "success"
+      }
+    },
     "v0.1.1": {
       "published": {
         "commit": "d194da164b20c6f6c7eae27a68d7c7668ea101be",
